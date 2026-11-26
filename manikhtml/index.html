@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Transport Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🚌</div>
+            <div>
+                <h2>CampusRide</h2>
+                <small>Transport Management System</small>
+            </div>
+        </div>
+        <span class="header-tag">SMART CAMPUS SOLUTION</span>
+    </header>
+
+    <main>
+
+        <!-- AUTH SECTION -->
+        <section id="auth-container" class="auth-section">
+
+            <div class="welcome-panel">
+                <span class="eyebrow">WELCOME TO CAMPUSRIDE</span>
+                <h1>Your Journey.<br>Our Responsibility.</h1>
+                <p>A smarter and easier way to manage campus transportation and student bus passes.</p>
+                <div class="welcome-features">
+                    <span>✓ Easy Registration</span>
+                    <span>✓ Online Bus Pass</span>
+                    <span>✓ Application Tracking</span>
+                </div>
+                <div class="bus-illustration">🚌</div>
+            </div>
+
+            <div class="auth-card">
+
+                <!-- STUDENT LOGIN -->
+                <div class="auth-box" id="loginBox">
+                    <span class="eyebrow">STUDENT PORTAL</span>
+                    <h2>Welcome Back!</h2>
+                    <p class="muted">Login to access your dashboard.</p>
+
+                    <form id="loginForm">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                        <button class="primary-btn" type="submit">Login to Dashboard →</button>
+                    </form>
+
+                    <p class="switch-text">
+                        Don't have an account?
+                        <a href="#" onclick="showRegister(); return false;">Register here</a>
+                    </p>
+
+                    <div class="or-divider"><span>OR</span></div>
+                    <button class="secondary-btn" type="button" onclick="showAdminLogin()">Login as Admin</button>
+                </div>
+
+                <!-- STUDENT REGISTRATION -->
+                <div class="auth-box" id="registerBox" style="display:none;">
+                    <span class="eyebrow">CREATE ACCOUNT</span>
+                    <h2>Student Registration</h2>
+                    <p class="muted">Enter your details to get started.</p>
+
+                    <form id="registerForm">
+                        <label>Full Name</label>
+                        <input type="text" id="studentName" placeholder="Enter your name" required>
+
+                        <label>Roll Number</label>
+                        <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+
+                        <label>Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="Enter email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create password" minlength="4" required>
+
+                        <button class="primary-btn" type="submit">Create Account →</button>
+                    </form>
+
+                    <p class="switch-text">
+                        Already registered?
+                        <a href="#" onclick="showLogin(); return false;">Login here</a>
+                    </p>
+                </div>
+
+                <!-- ADMIN LOGIN -->
+                <div class="auth-box" id="adminLoginBox" style="display:none;">
+                    <span class="eyebrow">ADMINISTRATION PORTAL</span>
+                    <h2>Admin Login</h2>
+                    <p class="muted">Login to manage student applications.</p>
+
+                    <form id="adminLoginForm">
+                        <label>Admin Email</label>
+                        <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+
+                        <label>Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter password" required>
+
+                        <button class="primary-btn" type="submit">Access Admin Panel →</button>
+                    </form>
+
+                    <p class="switch-text">
+                        <a href="#" onclick="showLogin(); return false;">← Back to Student Login</a>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- STUDENT DASHBOARD -->
+        <section id="dashboard" class="page-dashboard" style="display:none;">
+
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">STUDENT PORTAL</span>
+                    <h1>Student Dashboard</h1>
+                    <p class="muted">Manage your transport and bus pass applications.</p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout ↗</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>👤</span>
+                    <p>Student Account</p>
+                    <h3 id="welcomeName">Student</h3>
+                </div>
+                <div class="stat-card">
+                    <span>📄</span>
+                    <p>Total Applications</p>
+                    <h3 id="studentTotal">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span>⏳</span>
+                    <p>Pending Applications</p>
+                    <h3 id="studentPending">0</h3>
+                </div>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="content-card profile-card">
+                    <div class="section-heading">
+                        <h2>My Profile</h2>
+                        <span class="section-icon">👤</span>
+                    </div>
+                    <div class="profile-avatar" id="profileInitial">S</div>
+                    <h3 id="dashName">Student Name</h3>
+                    <p class="muted">Registered Student</p>
+                    <div class="profile-details">
+                        <p><b>Roll Number</b><span id="dashRoll"></span></p>
+                        <p><b>Email</b><span id="dashEmail"></span></p>
+                    </div>
+                </div>
+
+                <div class="content-card application-card">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Apply for Bus Pass</h2>
+                            <p class="muted">Fill in your travel details below.</p>
+                        </div>
+                        <span class="section-icon">🚌</span>
+                    </div>
+
+                    <form id="passForm">
+                        <label>Starting Location</label>
+                        <select id="startingPoint" required>
+                            <option value="">Select Starting Point</option>
+                            <option value="Main Gate">Main Gate</option>
+                            <option value="City Center">City Center</option>
+                            <option value="Railway Station">Railway Station</option>
+                        </select>
+
+                        <label>Destination</label>
+                        <select id="destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="Campus">Campus</option>
+                        </select>
+
+                        <label>Bus Route</label>
+                        <select id="busRoute" required>
+                            <option value="">Select Bus Route</option>
+                            <option value="Route 1">Route 1 - Main Gate to Campus</option>
+                            <option value="Route 2">Route 2 - City Center to Campus</option>
+                            <option value="Route 3">Route 3 - Railway Station to Campus</option>
+                        </select>
+
+                        <label>Pass Duration</label>
+                        <select id="passDuration" required>
+                            <option value="">Select Duration</option>
+                            <option value="1 Month">1 Month</option>
+                            <option value="3 Months">3 Months</option>
+                            <option value="6 Months">6 Months</option>
+                        </select>
+
+                        <button class="primary-btn" type="submit">Submit Application →</button>
+                        <p id="applicationMessage" class="success-message"></p>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="content-card applications-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Applications</h2>
+                        <p class="muted">Track the status of your bus pass requests.</p>
+                    </div>
+                    <span class="section-icon">📋</span>
+                </div>
+                <div id="applicationsList"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="adminDashboard" class="page-dashboard" style="display:none;">
+
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">ADMINISTRATION PORTAL</span>
+                    <h1>Admin Dashboard</h1>
+                    <p class="muted">Manage and review student bus pass applications.</p>
+                </div>
+                <button class="logout-btn" onclick="adminLogout()">Logout ↗</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>📋</span>
+                    <p>Total Applications</p>
+                    <h3 id="adminTotal">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span>⏳</span>
+                    <p>Pending</p>
+                    <h3 id="adminPending">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span>✅</span>
+                    <p>Approved</p>
+                    <h3 id="adminApproved">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span>❌</span>
+                    <p>Rejected</p>
+                    <h3 id="adminRejected">0</h3>
+                </div>
+            </div>
+
+            <div class="content-card admin-applications-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Applications</h2>
+                        <p class="muted">Review applications and update their status.</p>
+                    </div>
+                    <span class="section-icon">🗂️</span>
+                </div>
+                <div id="adminApplications"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CampusRide | Campus Transport Management System</p>
+        <small>Designed for smarter campus transportation.</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
